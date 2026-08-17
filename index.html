@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entertainment Tracker Dashboard</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --accent: #38bdf8;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.8rem;
+      color: var(--accent);
+    }
+
+    .chat-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+      border: 1px solid var(--accent);
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    .chat-link:hover {
+      background-color: var(--accent);
+      color: var(--bg);
+    }
+
+    .controls {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+
+    select, input {
+      background-color: var(--card-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    select:focus, input:focus {
+      border-color: var(--accent);
+    }
+
+    input {
+      flex-grow: 1;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      color: var(--accent);
+      margin-top: 25px;
+      margin-bottom: 15px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 5px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 15px;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .card-title {
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .card-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 0.75rem;
+      border-radius: 4px;
+      margin-top: 8px;
+      background-color: #334155;
+      color: #e2e8f0;
+    }
+
+    .empty {
+      color: var(--text-muted);
+      font-style: italic;
+      grid-column: 1 / -1;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>🎬 Entertainment Dashboard</h1>
+    <a href="https://share.gemini.google/9EM1OEU8n52m" target="_blank" class="chat-link">🔗 View Gemini Chat Source</a>
+  </header>
+
+  <div class="controls">
+    <select id="monthSelect" onchange="renderData()">
+      <option value="ALL">All Months</option>
+      <option value="August 2026">August 2026</option>
+      <option value="July 2026">July 2026</option>
+      <option value="June 2026">June 2026 & Archive</option>
+    </select>
+
+    <input type="text" id="searchInput" placeholder="Search movies, web series..." oninput="renderData()">
+  </div>
+
+  <div id="content"></div>
+</div>
+
+<script>
+  const dashboardData = [
+    // August 2026
+    { title: "Aattam", category: "Movies", month: "August 2026", note: "Search log" },
+    { title: "Ankhon Dekhi", category: "Movies", month: "August 2026", note: "Search log" },
+    { title: "Ayyappanum Koshiyum", category: "Movies", month: "August 2026", note: "Search log" },
+    { title: "Bazaar", category: "Movies", month: "August 2026", note: "Search log" },
+    { title: "Cold Case", category: "Movies", month: "August 2026", note: "Search log" },
+    { title: "Gatta Kusthi", category: "Movies", month: "August 2026", note: "Search log" },
+    { title: "Irreversible", category: "Movies", month: "August 2026", note: "Search log" },
+    { title: "Jana Gana Mana", category: "Movies", month: "August 2026", note: "Search log" },
+    { title: "Kaduva", category: "Movies", month: "August 2026", note: "Search log" },
+    { title: "Pilgrimage", category: "Movies", month: "August 2026", note: "Search log" },
+    { title: "RDX", category: "Movies", month: "August 2026", note: "Search log" },
+    { title: "Suzhal", category: "Movies", month: "August 2026", note: "Search log" },
+    { title: "Tadka", category: "Movies", month: "August 2026", note: "Search log" },
+    { title: "The Bluff", category: "Movies", month: "August 2026", note: "Search log" },
+    { title: "The Deliberate", category: "Movies", month: "August 2026", note: "Search log" },
+    { title: "Ugly", category: "Movies", month: "August 2026", note: "Search log" },
+    { title: "Welcome to the Jungle", category: "Movies", month: "August 2026", note: "Search log" },
+    { title: "Billions", category: "Web Series", month: "August 2026", note: "Search log" },
+    { title: "Industry", category: "Web Series", month: "August 2026", note: "Search log" },
+    { title: "Succession", category: "Web Series", month: "August 2026", note: "Search log" },
+    { title: "Suits", category: "Web Series", month: "August 2026", note: "Search log" },
+    { title: "The Sopranos", category: "Web Series", month: "August 2026", note: "Search log" },
+    { title: "Young Sherlock", category: "Web Series", month: "August 2026", note: "Search log" },
+    { title: "Project Hail Mary", category: "Upcoming / Query", month: "August 2026", note: "Release query" },
+    { title: "Deool Band 2", category: "Upcoming / Query", month: "August 2026", note: "Release query" },
+
+    // July 2026
+    { title: "Agneepath", category: "Movies", month: "July 2026", note: "Search log" },
+    { title: "Baaghi 2", category: "Movies", month: "July 2026", note: "Search log" },
+    { title: "Double XL", category: "Movies", month: "July 2026", note: "Search log" },
+    { title: "Dunkirk", category: "Movies", month: "July 2026", note: "Search log" },
+    { title: "Get Out", category: "Movies", month: "July 2026", note: "Search log" },
+    { title: "Love Insurance Kompany", category: "Movies", month: "July 2026", note: "Search log" },
+    { title: "Monica, O My Darling", category: "Movies", month: "July 2026", note: "Search log" },
+    { title: "Nosferatu", category: "Movies", month: "July 2026", note: "Search log" },
+    { title: "Octopussy", category: "Movies", month: "July 2026", note: "Search log" },
+    { title: "Police Story", category: "Movies", month: "July 2026", note: "Search log" },
+    { title: "The Witch", category: "Movies", month: "July 2026", note: "Search log" },
+    { title: "Vaastav", category: "Movies", month: "July 2026", note: "Search log" },
+
+    // June 2026 & Archive
+    { title: "Naa Saami Ranga", category: "Movies", month: "June 2026", note: "2024 film" },
+    { title: "Bawaal", category: "Movies", month: "June 2026", note: "2023 film" },
+    { title: "Thirteen", category: "Movies", month: "June 2026", note: "2003 film" },
+    { title: "13 Thirteen", category: "Movies", month: "June 2026", note: "Movie search" },
+    { title: "Tinker Tailor Soldier Spy", category: "Movies", month: "June 2026", note: "Espionage thriller" },
+    { title: "Berlin", category: "Web Series", month: "June 2026", note: "Money Heist Spin-off" },
+    { title: "Lupin", category: "Web Series", month: "June 2026", note: "Crime Thriller" },
+    { title: "Lucifer", category: "Web Series", month: "June 2026", note: "6 Seasons" },
+    { title: "Stranger Things", category: "Web Series", month: "June 2026", note: "5 Seasons" }
+  ];
+
+  function renderData() {
+    const selectedMonth = document.getElementById("monthSelect").value;
+    const searchQuery = document.getElementById("searchInput").value.toLowerCase();
+    const contentDiv = document.getElementById("content");
+
+    contentDiv.innerHTML = "";
+
+    const filtered = dashboardData.filter(item => {
+      const matchesMonth = selectedMonth === "ALL" || item.month === selectedMonth;
+      const matchesSearch = item.title.toLowerCase().includes(searchQuery) || 
+                            item.category.toLowerCase().includes(searchQuery);
+      return matchesMonth && matchesSearch;
+    });
+
+    if (filtered.length === 0) {
+      contentDiv.innerHTML = `<div class="empty">No title matches found for the selected criteria.</div>`;
+      return;
+    }
+
+    // Group by Category
+    const categories = [...new Set(filtered.map(item => item.category))];
+
+    categories.forEach(cat => {
+      const sectionTitle = document.createElement("div");
+      sectionTitle.className = "section-title";
+      sectionTitle.innerText = cat;
+      contentDiv.appendChild(sectionTitle);
+
+      const grid = document.createElement("div");
+      grid.className = "grid";
+
+      filtered.filter(item => item.category === cat).forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-title">${item.title}</div>
+          <div class="card-meta">${item.note}</div>
+          <span class="badge">${item.month}</span>
+        `;
+        grid.appendChild(card);
+      });
+
+      contentDiv.appendChild(grid);
+    });
+  }
+
+  // Initial load
+  renderData();
+</script>
+
+</body>
+</html>
+      
